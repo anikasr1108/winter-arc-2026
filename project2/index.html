@@ -1,0 +1,20 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<h1>Rupee Converter</h1>
+<input id="amt" type="number" value="100"> INR to
+<select id="cur"><option>USD</option><option>EUR</option><option>AED</option></select>
+<button id="go">Convert</button>
+<p id="out"></p>
+<a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a>
+<script>
+go.onclick = async () => {
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/INR");
+    const data = await res.json();
+    const value = amt.value * data.rates[cur.value];
+    out.textContent = value.toFixed(2) + " " + cur.value;
+  } catch {
+    out.textContent = "Rate service not reachable";
+  }
+};
+</script>
